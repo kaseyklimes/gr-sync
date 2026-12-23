@@ -1,0 +1,3 @@
+// Your own signing details go in Local.xcconfig, which git ignores. See README.md.
+APP_ID = com.example.grsync
+#include? "Local.xcconfig"

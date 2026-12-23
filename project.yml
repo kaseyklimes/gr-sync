@@ -1,0 +1,55 @@
+name: GRSync
+options:
+  deploymentTarget:
+    iOS: "26.0"
+configFiles:
+  Debug: Signing.xcconfig
+  Release: Signing.xcconfig
+settings:
+  base:
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  GRSync:
+    type: application
+    platform: iOS
+    sources: [GRSync]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID)
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: GRSync/Info.plist
+      properties:
+        CFBundleDisplayName: GR Sync
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+        NSBluetoothAlwaysUsageDescription: GR Sync uses Bluetooth to switch on your camera's Wi-Fi.
+        NSLocalNetworkUsageDescription: GR Sync copies photos from your camera over its Wi-Fi network.
+        NSPhotoLibraryUsageDescription: GR Sync saves your camera's photos to your library and checks which ones are already there.
+        NSPhotoLibraryAddUsageDescription: GR Sync saves your camera's photos to your library.
+        BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).sync.*]
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    scheme:
+      testTargets: [GRSyncUITests]
+    entitlements:
+      path: GRSync/GRSync.entitlements
+      properties:
+        com.apple.developer.networking.HotspotConfiguration: true
+  GRSyncUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [GRSyncUITests]
+    dependencies:
+      - target: GRSync
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: true

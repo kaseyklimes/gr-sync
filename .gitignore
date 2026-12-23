@@ -1,0 +1,6 @@
+.build/
+.build-phone.log
+*.xcodeproj
+.DS_Store
+Local.xcconfig
+.cybersyn/
