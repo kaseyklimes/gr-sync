@@ -10,7 +10,7 @@ GR Sync is an iPhone app that copies JPEGs from a Ricoh GR camera to Photos. Tap
 
 ## Why not use Ricoh's app?
 
-I built this because I really don't like using Ricoh's app, [GR WORLD](https://www.ricoh-imaging.co.jp/english/products/app/gr-world/), to get photos from my GR onto my iPhone. I wanted something simpler that copies just the JPEGs straight into Photos, without duplicates.
+I built this because I find Ricoh's app, [GR WORLD](https://www.ricoh-imaging.co.jp/english/products/app/gr-world/), unreliable for getting photos from my GR onto my iPhone. I wanted something simpler that copies just the JPEGs straight into Photos, without duplicates.
 
 GR WORLD does more than this app. It can fire the shutter remotely and add your phone's location to photos, and it supports the GR II and GR IV. If you need any of that, use it instead.
 
